@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Timeline graph, asset registry, frame decoder adapter, compositor. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Begin with synthetic color frames and cuts; use rational timestamps, bounded frame queues, deterministic compositing and cancellation; integrate maintained codec later.
+
+### Executable acceptance workload
+Edit three clips, seek, trim, export fixture and compare expected frame order; reject invalid timeline.
+
+### Formal obligations
+Monotonic output timestamps, frame selection equivalence and bounded queues. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Frame throughput, seek latency and peak memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
